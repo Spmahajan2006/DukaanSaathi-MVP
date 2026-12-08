@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - Inventory</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            🛍️ <span>DukaanSaathi</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="products.html">
+                📦 Products
+            </a>
+
+            <a href="customers.html">
+                👥 Customers
+            </a>
+
+            <a href="billing.html">
+                🧾 New Bill
+            </a>
+
+            <a href="inventory.html" class="active">
+                📊 Inventory
+            </a>
+
+            <a href="reports.html">
+                📈 Reports
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Inventory 📊</h2>
+                <p>Monitor your shop stock</p>
+            </div>
+
+            <div class="profile">
+                👤 Shop Owner
+            </div>
+
+        </header>
+
+
+        <!-- INVENTORY SUMMARY -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📦
+                </div>
+
+                <div>
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div>
+                    <p>Available</p>
+                    <h2 id="availableProducts">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⚠️
+                </div>
+
+                <div>
+                    <p>Low Stock</p>
+                    <h2 id="lowStockProducts">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ❌
+                </div>
+
+                <div>
+                    <p>Out of Stock</p>
+                    <h2 id="outOfStockProducts">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH + FILTER -->
+
+        <section class="inventory-actions">
+
+            <input
+                type="text"
+                id="inventorySearch"
+                placeholder="🔍 Search product..."
+                oninput="displayInventory()"
+            >
+
+
+            <select
+                id="stockFilter"
+                onchange="displayInventory()"
+            >
+
+                <option value="all">
+                    All Products
+                </option>
+
+                <option value="available">
+                    Available
+                </option>
+
+                <option value="low">
+                    Low Stock
+                </option>
+
+                <option value="out">
+                    Out of Stock
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- INVENTORY TABLE -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>Stock Overview</h3>
+
+                <span id="inventoryCount">
+                    0 Products
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Product</th>
+
+                            <th>Category</th>
+
+                            <th>Unit</th>
+
+                            <th>Price</th>
+
+                            <th>Current Stock</th>
+
+                            <th>Alert At</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="inventoryTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOW STOCK ALERT -->
+
+        <section class="dashboard-card inventory-alert-card">
+
+            <div class="card-header">
+
+                <h3>⚠️ Low Stock Alert</h3>
+
+            </div>
+
+            <div id="lowStockAlertList">
+
+                <p class="empty-state">
+                    No low-stock products.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/inventory.js"></script>
+
+</body>
+</html>

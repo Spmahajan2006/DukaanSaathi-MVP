@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DukaanSaathi - Customers</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            🛍️ <span>DukaanSaathi</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="products.html">📦 Products</a>
+
+            <a href="customers.html" class="active">
+                👥 Customers
+            </a>
+
+            <a href="billing.html">🧾 New Bill</a>
+
+            <a href="inventory.html">📊 Inventory</a>
+
+            <a href="reports.html">📈 Reports</a>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Customers 👥</h2>
+                <p>Manage customers and their udhaar</p>
+            </div>
+
+            <div class="profile">
+                👤 Shop Owner
+            </div>
+
+        </header>
+
+
+        <section class="customer-actions">
+
+            <input
+                type="text"
+                id="searchCustomer"
+                placeholder="🔍 Search customer..."
+                onkeyup="displayCustomers()"
+            >
+
+            <button
+                class="primary-btn add-customer-btn"
+                onclick="openCustomerModal()"
+            >
+                + Add Customer
+            </button>
+
+        </section>
+
+
+        <section class="customer-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">👥</div>
+
+                <div>
+                    <p>Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💰</div>
+
+                <div>
+                    <p>Total Udhaar</p>
+                    <h2 id="totalUdhaar">₹0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-card customer-table-card">
+
+            <div class="card-header">
+
+                <h3>Customer List</h3>
+
+                <span id="customerCount">
+                    0 Customers
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Mobile</th>
+                            <th>Total Udhaar</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="customerTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CUSTOMER MODAL -->
+
+<div class="modal" id="customerModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="customerModalTitle">
+                Add Customer
+            </h2>
+
+            <button onclick="closeCustomerModal()">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="customerForm">
+
+            <input
+                type="hidden"
+                id="editCustomerId"
+            >
+
+
+            <label>Customer Name</label>
+
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Example: Rahul Sharma"
+                required
+            >
+
+
+            <label>Mobile Number</label>
+
+            <input
+                type="tel"
+                id="customerMobile"
+                placeholder="10 digit mobile number"
+                maxlength="10"
+                required
+            >
+
+
+            <label>Opening Udhaar (₹)</label>
+
+            <input
+                type="number"
+                id="customerUdhaar"
+                placeholder="0"
+                min="0"
+                value="0"
+            >
+
+
+            <div class="modal-buttons">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeCustomerModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Save Customer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/customers.js"></script>
+
+</body>
+</html>

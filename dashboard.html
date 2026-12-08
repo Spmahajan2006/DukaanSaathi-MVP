@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            🛍️
+            <span>DukaanSaathi</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="products.html">
+                📦 Products
+            </a>
+
+            <a href="customers.html">
+                👥 Customers
+            </a>
+
+            <a href="billing.html">
+                🧾 New Bill
+            </a>
+
+            <a href="inventory.html">
+                📊 Inventory
+            </a>
+
+            <a href="reports.html">
+                📈 Reports
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Good Morning 👋</h2>
+                <p>Welcome back, Shopkeeper</p>
+            </div>
+
+            <div class="profile">
+                👤 Shop Owner
+            </div>
+
+        </header>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="quick-actions">
+
+            <button onclick="location.href='billing.html'">
+                ➕ Create New Bill
+            </button>
+
+            <button onclick="location.href='products.html'">
+                📦 Add Product
+            </button>
+
+            <button onclick="location.href='customers.html'">
+                👤 Add Customer
+            </button>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💰</div>
+
+                <div>
+                    <p>Today's Sales</p>
+                    <h2 id="todaySales">₹0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🧾</div>
+
+                <div>
+                    <p>Total Bills</p>
+                    <h2 id="totalBills">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💳</div>
+
+                <div>
+                    <p>Pending Udhaar</p>
+                    <h2 id="pendingUdhaar">₹0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">⚠️</div>
+
+                <div>
+                    <p>Low Stock</p>
+                    <h2 id="lowStock">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT GRID -->
+
+        <section class="dashboard-grid">
+
+            <!-- RECENT SALES -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>Recent Sales</h3>
+
+                    <button onclick="location.href='reports.html'">
+                        View All
+                    </button>
+
+                </div>
+
+                <div id="recentSales">
+
+                    <p class="empty-state">
+                        No sales recorded yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOW STOCK -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h3>Low Stock Alert</h3>
+
+                    <button onclick="location.href='inventory.html'">
+                        View Inventory
+                    </button>
+
+                </div>
+
+                <div id="lowStockList">
+
+                    <p class="empty-state">
+                        No low-stock products.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUSINESS INSIGHT -->
+
+        <section class="insight-card">
+
+            <div>
+                <h3>💡 DukaanSaathi Insight</h3>
+
+                <p id="businessInsight">
+                    Start adding products and creating bills to see
+                    useful business insights here.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

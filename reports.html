@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - Reports</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            🛍️ <span>DukaanSaathi</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="products.html">📦 Products</a>
+
+            <a href="customers.html">👥 Customers</a>
+
+            <a href="billing.html">🧾 New Bill</a>
+
+            <a href="inventory.html">📊 Inventory</a>
+
+            <a href="reports.html" class="active">
+                📈 Reports
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Sales Reports 📈</h2>
+                <p>Track your shop performance</p>
+            </div>
+
+            <div class="profile">
+                👤 Shop Owner
+            </div>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💰</div>
+
+                <div>
+                    <p>Total Sales</p>
+                    <h2 id="totalSales">₹0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🧾</div>
+
+                <div>
+                    <p>Total Bills</p>
+                    <h2 id="totalBills">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">💵</div>
+
+                <div>
+                    <p>Cash Sales</p>
+                    <h2 id="cashSales">₹0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">📱</div>
+
+                <div>
+                    <p>UPI Sales</p>
+                    <h2 id="upiSales">₹0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT SUMMARY -->
+
+        <section class="dashboard-grid report-grid">
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+                    <h3>Payment Summary</h3>
+                </div>
+
+                <div class="report-row">
+                    <span>💵 Cash</span>
+                    <strong id="cashSummary">₹0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>📱 UPI</span>
+                    <strong id="upiSummary">₹0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>📒 Udhaar</span>
+                    <strong id="udhaarSummary">₹0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>💳 Partial</span>
+                    <strong id="partialSummary">₹0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+                    <h3>Business Overview</h3>
+                </div>
+
+                <div class="report-row">
+                    <span>Total Products</span>
+                    <strong id="reportProducts">0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>Total Customers</span>
+                    <strong id="reportCustomers">0</strong>
+                </div>
+
+                <div class="report-row">
+                    <span>Pending Udhaar</span>
+                    <strong id="reportUdhaar">₹0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BILL HISTORY -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>Bill History</h3>
+
+                <span id="billCount">
+                    0 Bills
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Payment</th>
+                            <th>Total</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="reportTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/reports.js"></script>
+
+</body>
+</html>

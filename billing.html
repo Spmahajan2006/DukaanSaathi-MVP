@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - New Bill</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            🛍️ <span>DukaanSaathi</span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="products.html">📦 Products</a>
+
+            <a href="customers.html">👥 Customers</a>
+
+            <a href="billing.html" class="active">
+                🧾 New Bill
+            </a>
+
+            <a href="inventory.html">📊 Inventory</a>
+
+            <a href="reports.html">📈 Reports</a>
+
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>New Bill 🧾</h2>
+                <p>Create a new customer bill</p>
+            </div>
+
+            <div class="profile">
+                👤 Shop Owner
+            </div>
+
+        </header>
+
+
+        <div class="billing-layout">
+
+            <!-- LEFT SIDE -->
+
+            <section class="billing-card">
+
+                <h3>Customer Details</h3>
+
+                <label>Select Customer</label>
+
+                <select id="customerSelect">
+
+                    <option value="">
+                        Walk-in Customer
+                    </option>
+
+                </select>
+
+
+                <hr>
+
+
+                <h3>Add Products</h3>
+
+
+                <div class="product-selector">
+
+                    <div>
+
+                        <label>Product</label>
+
+                        <select id="productSelect">
+
+                            <option value="">
+                                Select Product
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>Quantity</label>
+
+                        <input
+                            type="number"
+                            id="productQuantity"
+                            min="1"
+                            value="1"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        onclick="addToBill()"
+                    >
+                        + Add
+                    </button>
+
+                </div>
+
+
+                <!-- BILL ITEMS -->
+
+                <div class="bill-items">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Product</th>
+
+                                <th>Price</th>
+
+                                <th>Qty</th>
+
+                                <th>Total</th>
+
+                                <th></th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="billItemsBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="empty-table"
+                                >
+                                    No products added
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE -->
+
+            <section class="billing-summary">
+
+                <h3>Bill Summary</h3>
+
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <strong id="subtotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Discount</span>
+
+                    <input
+                        type="number"
+                        id="discount"
+                        value="0"
+                        min="0"
+                        oninput="calculateTotal()"
+                    >
+
+                </div>
+
+
+                <hr>
+
+
+                <div class="grand-total">
+
+                    <span>Total</span>
+
+                    <strong id="grandTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <h3 class="payment-heading">
+                    Payment Method
+                </h3>
+
+
+                <div class="payment-options">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Cash"
+                            checked
+                        >
+
+                        💵 Cash
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="UPI"
+                        >
+
+                        📱 UPI
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Udhaar"
+                        >
+
+                        📒 Udhaar
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Partial"
+                        >
+
+                        💳 Partial
+
+                    </label>
+
+                </div>
+
+
+                <!-- PARTIAL PAYMENT -->
+
+                <div
+                    id="partialPaymentBox"
+                    class="partial-box"
+                    style="display:none;"
+                >
+
+                    <label>
+                        Amount Paid
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amountPaid"
+                        value="0"
+                        min="0"
+                        oninput="calculateBalance()"
+                    >
+
+                    <p>
+                        Remaining:
+                        <strong id="remainingAmount">
+                            ₹0
+                        </strong>
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="generate-bill-btn"
+                    onclick="generateBill()"
+                >
+                    🧾 Generate Bill
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="js/billing.js"></script>
+
+</body>
+</html>

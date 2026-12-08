@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DukaanSaathi - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">🛍️</div>
+
+            <h1>DukaanSaathi</h1>
+            <p class="subtitle">Digital Business Assistant</p>
+
+            <form id="loginForm">
+
+                <label>Mobile Number</label>
+                <input 
+                    type="text" 
+                    id="mobile"
+                    placeholder="Enter mobile number"
+                    maxlength="10"
+                    required
+                >
+
+                <label>Password</label>
+                <input 
+                    type="password" 
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit" class="primary-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <div class="demo-login">
+                <small>Demo Login</small>
+                <p>Mobile: <b>9876543210</b></p>
+                <p>Password: <b>1234</b></p>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const mobile = document.getElementById("mobile").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("loginMessage");
+
+    if (mobile === "9876543210" && password === "1234") {
+
+        localStorage.setItem("isLoggedIn", "true");
+
+        window.location.href = "dashboard.html";
+
+    } else {
+
+        message.innerText = "Invalid mobile number or password.";
+        message.style.color = "red";
+
+    }
+
+});
+</script>
+
+</body>
+</html>

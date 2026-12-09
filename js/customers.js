@@ -1,153 +1,496 @@
-// ===============================
-// LOGIN CHECK
-// ===============================
-
-if (localStorage.getItem("isLoggedIn") !== "true") {
-    window.location.href = "index.html";
-}
+let customers = JSON.parse(localStorage.getItem("customers")) || [];
 
 
-// ===============================
-// CUSTOMER DATA
-// ===============================
 
-let customers =
-    JSON.parse(localStorage.getItem("customers")) || [];
-
-
-// ===============================
-// PAGE LOAD
-// ===============================
+/* =====================================
+   PAGE LOAD
+===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
     displayCustomers();
 
-    document
-        .getElementById("customerForm")
-        .addEventListener("submit", saveCustomer);
+
+    const searchInput =
+        document.getElementById("customerSearch");
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            searchCustomers
+        );
+
+    }
+
+
+    const customerForm =
+        document.getElementById("customerForm");
+
+    if (customerForm) {
+
+        customerForm.addEventListener(
+            "submit",
+            saveCustomer
+        );
+
+    }
+
+
+    const customerModal =
+        document.getElementById("customerModal");
+
+    if (customerModal) {
+
+        customerModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (event.target === customerModal) {
+
+                    closeCustomerModal();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    const paymentModal =
+        document.getElementById("paymentModal");
+
+    if (paymentModal) {
+
+        paymentModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (event.target === paymentModal) {
+
+                    closePaymentModal();
+
+                }
+
+            }
+        );
+
+    }
 
 });
 
 
-// ===============================
-// LOGOUT
-// ===============================
 
-function logout() {
+/* =====================================
+   SAVE TO LOCAL STORAGE
+===================================== */
 
-    localStorage.removeItem("isLoggedIn");
+function saveCustomers() {
 
-    window.location.href = "index.html";
+    localStorage.setItem(
+        "customers",
+        JSON.stringify(customers)
+    );
+
 }
 
 
-// ===============================
-// OPEN MODAL
-// ===============================
+
+/* =====================================
+   DISPLAY CUSTOMERS
+===================================== */
+
+function displayCustomers(list = customers) {
+
+    const tableBody =
+        document.getElementById(
+            "customersTableBody"
+        );
+
+
+    const emptyCustomers =
+        document.getElementById(
+            "emptyCustomers"
+        );
+
+
+    if (!tableBody) return;
+
+
+    tableBody.innerHTML = "";
+
+
+    let totalUdhaar = 0;
+
+
+    customers.forEach(function (customer) {
+
+        totalUdhaar +=
+            Number(customer.udhaar || 0);
+
+    });
+
+
+    const totalCustomers =
+        document.getElementById(
+            "totalCustomers"
+        );
+
+
+    const totalUdhaarElement =
+        document.getElementById(
+            "totalUdhaar"
+        );
+
+
+    if (totalCustomers) {
+
+        totalCustomers.textContent =
+            customers.length;
+
+    }
+
+
+    if (totalUdhaarElement) {
+
+        totalUdhaarElement.textContent =
+            "₹" + totalUdhaar.toFixed(2);
+
+    }
+
+
+
+    if (list.length === 0) {
+
+        if (emptyCustomers) {
+
+            emptyCustomers.style.display =
+                "block";
+
+        }
+
+        return;
+
+    }
+
+
+    if (emptyCustomers) {
+
+        emptyCustomers.style.display =
+            "none";
+
+    }
+
+
+
+    list.forEach(function (customer) {
+
+        const row =
+            document.createElement("tr");
+
+
+        const udhaar =
+            Number(customer.udhaar || 0);
+
+
+        let paymentButton = "";
+
+
+        if (udhaar > 0) {
+
+            paymentButton = `
+
+                <button
+                    class="btn-primary"
+                    type="button"
+                    onclick="openPaymentModal(${customer.id})"
+                >
+                    💰 Pay
+                </button>
+
+            `;
+
+        }
+
+
+        row.innerHTML = `
+
+            <td>
+
+                <strong>
+                    ${escapeHTML(customer.name)}
+                </strong>
+
+            </td>
+
+
+            <td>
+                ${escapeHTML(customer.mobile)}
+            </td>
+
+
+            <td>
+
+                <span
+                    style="
+                        color:${udhaar > 0 ? "#dc2626" : "#16a34a"};
+                        font-weight:600;
+                    "
+                >
+
+                    ₹${udhaar.toFixed(2)}
+
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <div
+                    style="
+                        display:flex;
+                        gap:7px;
+                        flex-wrap:wrap;
+                    "
+                >
+
+                    ${paymentButton}
+
+
+                    <button
+                        class="btn-secondary"
+                        type="button"
+                        onclick="editCustomer(${customer.id})"
+                    >
+                        ✏️ Edit
+                    </button>
+
+
+                    <button
+                        class="delete-btn"
+                        type="button"
+                        onclick="deleteCustomer(${customer.id})"
+                    >
+                        🗑️
+                    </button>
+
+                </div>
+
+            </td>
+
+        `;
+
+
+        tableBody.appendChild(row);
+
+    });
+
+}
+
+
+
+/* =====================================
+   SEARCH CUSTOMERS
+===================================== */
+
+function searchCustomers() {
+
+    const input =
+        document.getElementById(
+            "customerSearch"
+        );
+
+
+    if (!input) return;
+
+
+    const search =
+        input.value
+            .toLowerCase()
+            .trim();
+
+
+    const filtered =
+        customers.filter(function (customer) {
+
+            return (
+
+                customer.name
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                customer.mobile
+                    .includes(search)
+
+            );
+
+        });
+
+
+    displayCustomers(filtered);
+
+}
+
+
+
+/* =====================================
+   OPEN ADD CUSTOMER MODAL
+===================================== */
 
 function openCustomerModal() {
 
-    document.getElementById("customerModal").style.display =
-        "flex";
+    const modal =
+        document.getElementById(
+            "customerModal"
+        );
 
-    document.getElementById("customerModalTitle").innerText =
+
+    const form =
+        document.getElementById(
+            "customerForm"
+        );
+
+
+    if (!modal || !form) {
+
+        alert(
+            "Customer form could not be loaded."
+        );
+
+        return;
+
+    }
+
+
+    form.reset();
+
+
+    document.getElementById(
+        "customerId"
+    ).value = "";
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
         "Add Customer";
 
-    document.getElementById("customerForm").reset();
 
-    document.getElementById("editCustomerId").value = "";
+    modal.style.display =
+        "flex";
 
-    document.getElementById("customerUdhaar").value = 0;
 }
 
 
-// ===============================
-// CLOSE MODAL
-// ===============================
+
+/* =====================================
+   CLOSE CUSTOMER MODAL
+===================================== */
 
 function closeCustomerModal() {
 
-    document.getElementById("customerModal").style.display =
-        "none";
+    const modal =
+        document.getElementById(
+            "customerModal"
+        );
+
+
+    if (modal) {
+
+        modal.style.display =
+            "none";
+
+    }
+
 }
 
 
-// ===============================
-// SAVE CUSTOMER
-// ===============================
+
+/* =====================================
+   SAVE / UPDATE CUSTOMER
+===================================== */
 
 function saveCustomer(event) {
 
     event.preventDefault();
 
 
+    const id =
+        document.getElementById(
+            "customerId"
+        ).value;
+
+
     const name =
-        document.getElementById("customerName")
-        .value
+        document.getElementById(
+            "customerName"
+        ).value
         .trim();
+
 
     const mobile =
-        document.getElementById("customerMobile")
-        .value
+        document.getElementById(
+            "customerMobile"
+        ).value
         .trim();
 
-    const udhaar =
-        Number(
-            document.getElementById("customerUdhaar").value
+
+    if (!name) {
+
+        alert(
+            "Please enter customer name."
         );
 
-
-    const editId =
-        document.getElementById("editCustomerId").value;
-
-
-    // VALIDATION
-
-    if (!name || !mobile) {
-
-        alert("Please fill all customer details.");
-
         return;
+
     }
 
 
-    if (!/^[0-9]{10}$/.test(mobile)) {
+    if (!/^\d{10}$/.test(mobile)) {
 
-        alert("Please enter a valid 10 digit mobile number.");
+        alert(
+            "Please enter a valid 10-digit mobile number."
+        );
 
         return;
+
     }
 
 
-    // EDIT
 
-    if (editId) {
+    /* UPDATE */
 
-        const index = customers.findIndex(
-            customer =>
-                String(customer.id) === String(editId)
-        );
+    if (id) {
+
+        const customer =
+            customers.find(function (c) {
+
+                return String(c.id) ===
+                    String(id);
+
+            });
 
 
-        if (index !== -1) {
+        if (customer) {
 
-            customers[index].name = name;
+            customer.name = name;
 
-            customers[index].mobile = mobile;
-
-            customers[index].udhaar = udhaar;
+            customer.mobile = mobile;
 
         }
 
     }
 
 
-    // ADD
+    /* ADD */
 
     else {
 
-        const newCustomer = {
+        customers.push({
 
             id: Date.now(),
 
@@ -155,271 +498,383 @@ function saveCustomer(event) {
 
             mobile: mobile,
 
-            udhaar: udhaar
+            udhaar: 0
 
-        };
-
-
-        customers.push(newCustomer);
+        });
 
     }
 
 
-    // SAVE
-
-    localStorage.setItem(
-        "customers",
-        JSON.stringify(customers)
-    );
-
-
-    closeCustomerModal();
+    saveCustomers();
 
     displayCustomers();
 
-    alert("Customer saved successfully! ✅");
-}
-
-
-// ===============================
-// DISPLAY CUSTOMERS
-// ===============================
-
-function displayCustomers() {
-
-    const tableBody =
-        document.getElementById("customerTableBody");
-
-
-    const search =
-        document.getElementById("searchCustomer")
-        .value
-        .toLowerCase();
-
-
-    const filteredCustomers =
-        customers.filter(customer =>
-
-            customer.name
-                .toLowerCase()
-                .includes(search)
-
-            ||
-
-            customer.mobile.includes(search)
-
-        );
-
-
-    tableBody.innerHTML = "";
-
-
-    document.getElementById("customerCount").innerText =
-        filteredCustomers.length + " Customers";
-
-
-    document.getElementById("totalCustomers").innerText =
-        customers.length;
-
-
-    // TOTAL UDHAAR
-
-    let totalUdhaar = 0;
-
-
-    customers.forEach(customer => {
-
-        totalUdhaar += Number(customer.udhaar || 0);
-
-    });
-
-
-    document.getElementById("totalUdhaar").innerText =
-        "₹" + totalUdhaar;
-
-
-    // EMPTY
-
-    if (filteredCustomers.length === 0) {
-
-        tableBody.innerHTML = `
-
-            <tr>
-
-                <td colspan="5" class="empty-table">
-
-                    No customers found.
-
-                </td>
-
-            </tr>
-
-        `;
-
-        return;
-    }
-
-
-    // DISPLAY
-
-    filteredCustomers.forEach(customer => {
-
-        const udhaar =
-            Number(customer.udhaar || 0);
-
-
-        let status;
-
-        let statusClass;
-
-
-        if (udhaar > 0) {
-
-            status = "Pending";
-
-            statusClass = "low";
-
-        } else {
-
-            status = "Clear";
-
-            statusClass = "available";
-
-        }
-
-
-        tableBody.innerHTML += `
-
-            <tr>
-
-                <td>
-                    <strong>
-                        ${customer.name}
-                    </strong>
-                </td>
-
-                <td>
-                    ${customer.mobile}
-                </td>
-
-                <td>
-                    ₹${udhaar}
-                </td>
-
-                <td>
-
-                    <span
-                        class="status ${statusClass}">
-                        ${status}
-                    </span>
-
-                </td>
-
-                <td>
-
-                    <button
-                        class="edit-btn"
-                        onclick="editCustomer(${customer.id})">
-                        ✏️
-                    </button>
-
-                    <button
-                        class="delete-btn"
-                        onclick="deleteCustomer(${customer.id})">
-                        🗑️
-                    </button>
-
-                </td>
-
-            </tr>
-
-        `;
-
-    });
+    closeCustomerModal();
 
 }
 
 
-// ===============================
-// EDIT CUSTOMER
-// ===============================
+
+/* =====================================
+   EDIT CUSTOMER
+===================================== */
 
 function editCustomer(id) {
 
     const customer =
-        customers.find(
-            customer => customer.id === id
-        );
+        customers.find(function (c) {
+
+            return String(c.id) ===
+                String(id);
+
+        });
 
 
-    if (!customer) {
-        return;
-    }
+    if (!customer) return;
 
 
-    document.getElementById("customerModal").style.display =
-        "flex";
-
-
-    document.getElementById("customerModalTitle").innerText =
-        "Edit Customer";
-
-
-    document.getElementById("editCustomerId").value =
+    document.getElementById(
+        "customerId"
+    ).value =
         customer.id;
 
 
-    document.getElementById("customerName").value =
+    document.getElementById(
+        "customerName"
+    ).value =
         customer.name;
 
 
-    document.getElementById("customerMobile").value =
+    document.getElementById(
+        "customerMobile"
+    ).value =
         customer.mobile;
 
 
-    document.getElementById("customerUdhaar").value =
-        customer.udhaar;
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Edit Customer";
+
+
+    document.getElementById(
+        "customerModal"
+    ).style.display =
+        "flex";
 
 }
 
 
-// ===============================
-// DELETE CUSTOMER
-// ===============================
+
+/* =====================================
+   DELETE CUSTOMER
+===================================== */
 
 function deleteCustomer(id) {
 
     const customer =
-        customers.find(
-            customer => customer.id === id
+        customers.find(function (c) {
+
+            return String(c.id) ===
+                String(id);
+
+        });
+
+
+    if (!customer) return;
+
+
+    const udhaar =
+        Number(customer.udhaar || 0);
+
+
+    if (udhaar > 0) {
+
+        alert(
+            "This customer has pending Udhaar. Please settle the payment before deleting the customer."
+        );
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete " +
+            customer.name +
+            "?"
         );
 
 
-    if (!customer) {
-        return;
-    }
-
-
-    if (
-        !confirm(
-            `Delete "${customer.name}"?`
-        )
-    ) {
-        return;
-    }
+    if (!confirmed) return;
 
 
     customers =
-        customers.filter(
-            customer => customer.id !== id
+        customers.filter(function (c) {
+
+            return String(c.id) !==
+                String(id);
+
+        });
+
+
+    saveCustomers();
+
+    displayCustomers();
+
+}
+
+
+
+/* =====================================
+   OPEN PAYMENT MODAL
+===================================== */
+
+function openPaymentModal(id) {
+
+    const customer =
+        customers.find(function (c) {
+
+            return String(c.id) ===
+                String(id);
+
+        });
+
+
+    if (!customer) {
+
+        alert("Customer not found.");
+
+        return;
+
+    }
+
+
+    const pending =
+        Number(customer.udhaar || 0);
+
+
+    if (pending <= 0) {
+
+        alert(
+            "This customer has no pending Udhaar."
+        );
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "paymentCustomerId"
+    ).value =
+        customer.id;
+
+
+    document.getElementById(
+        "paymentCustomerName"
+    ).textContent =
+        customer.name;
+
+
+    document.getElementById(
+        "paymentPendingAmount"
+    ).textContent =
+        "₹" + pending.toFixed(2);
+
+
+    document.getElementById(
+        "paymentAmount"
+    ).value = "";
+
+
+    document.getElementById(
+        "paymentModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+
+/* =====================================
+   CLOSE PAYMENT MODAL
+===================================== */
+
+function closePaymentModal() {
+
+    const modal =
+        document.getElementById(
+            "paymentModal"
         );
 
 
+    if (modal) {
+
+        modal.style.display =
+            "none";
+
+    }
+
+}
+
+
+
+/* =====================================
+   SETTLE UDHAAR
+===================================== */
+
+function settleUdhaar() {
+
+    const id =
+        document.getElementById(
+            "paymentCustomerId"
+        ).value;
+
+
+    const payment =
+        Number(
+            document.getElementById(
+                "paymentAmount"
+            ).value
+        );
+
+
+    const customer =
+        customers.find(function (c) {
+
+            return String(c.id) ===
+                String(id);
+
+        });
+
+
+    if (!customer) {
+
+        alert(
+            "Customer not found."
+        );
+
+        return;
+
+    }
+
+
+    const pending =
+        Number(customer.udhaar || 0);
+
+
+    if (!payment || payment <= 0) {
+
+        alert(
+            "Please enter a valid payment amount."
+        );
+
+        return;
+
+    }
+
+
+    if (payment > pending) {
+
+        alert(
+            "Payment cannot be greater than pending Udhaar of ₹" +
+            pending.toFixed(2)
+        );
+
+        return;
+
+    }
+
+
+    /* UPDATE UDHAAR */
+
+    customer.udhaar =
+        pending - payment;
+
+
+    /* FIX FLOATING POINT */
+
+    if (Math.abs(customer.udhaar) < 0.01) {
+
+        customer.udhaar = 0;
+
+    }
+
+
+    saveCustomers();
+
+
+
+    /* PAYMENT HISTORY */
+
+    let payments =
+        JSON.parse(
+            localStorage.getItem(
+                "udhaarPayments"
+            )
+        ) || [];
+
+
+    payments.push({
+
+        id: Date.now(),
+
+        customerId:
+            customer.id,
+
+        customerName:
+            customer.name,
+
+        amount:
+            payment,
+
+        date:
+            new Date().toISOString(),
+
+        remainingUdhaar:
+            customer.udhaar
+
+    });
+
+
     localStorage.setItem(
-        "customers",
-        JSON.stringify(customers)
+        "udhaarPayments",
+        JSON.stringify(payments)
     );
 
 
+    closePaymentModal();
+
     displayCustomers();
+
+
+    alert(
+        "Payment recorded successfully!\n\n" +
+
+        "Paid: ₹" +
+        payment.toFixed(2) +
+
+        "\nRemaining Udhaar: ₹" +
+        customer.udhaar.toFixed(2)
+    );
+
+}
+
+
+
+/* =====================================
+   ESCAPE HTML
+===================================== */
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
 }

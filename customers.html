@@ -1,167 +1,573 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DukaanSaathi - Customers</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .customers-page {
+            padding: 25px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 5px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-selector {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .summary-card .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .summary-card p {
+            margin: 5px 0 0;
+            color: #64748b;
+        }
+
+        .customers-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .customers-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .customers-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .customers-table th,
+        .customers-table td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .customers-table th {
+            background: #f8fafc;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0,0,0,0.45);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            z-index: 9999;
+
+            padding: 20px;
+
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: white;
+
+            width: 100%;
+            max-width: 450px;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+            box-sizing: border-box;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            border: none;
+            background: transparent;
+
+            font-size: 22px;
+
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 11px 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+        }
+
+        /* PAYMENT MODAL */
+
+        .payment-info {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .payment-info p {
+            margin: 6px 0;
+        }
+
+        .pending-amount {
+            color: #dc2626;
+            font-size: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+
+            .customers-page {
+                padding: 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-<div class="app">
+<div class="app-container">
+
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
-        <div class="brand">
+        <div class="logo">
             🛍️ <span>DukaanSaathi</span>
         </div>
 
         <nav>
 
-            <a href="dashboard.html">🏠 Dashboard</a>
-
-            <a href="products.html">📦 Products</a>
-
-            <a href="customers.html" class="active">
-                👥 Customers
+            <a href="dashboard.html">
+                🏠
+                <span data-i18n="dashboard">Dashboard</span>
             </a>
 
-            <a href="billing.html">🧾 New Bill</a>
+            <a href="billing.html">
+                🧾
+                <span data-i18n="newBill">New Bill</span>
+            </a>
 
-            <a href="inventory.html">📊 Inventory</a>
+            <a href="products.html">
+                📦
+                <span data-i18n="products">Products</span>
+            </a>
 
-            <a href="reports.html">📈 Reports</a>
+            <a href="customers.html" class="active">
+                👥
+                <span data-i18n="customers">Customers</span>
+            </a>
+
+            <a href="inventory.html">
+                📊
+                <span data-i18n="inventory">Inventory</span>
+            </a>
+
+            <a href="reports.html">
+                📈
+                <span data-i18n="reports">Reports</span>
+            </a>
 
         </nav>
-
-        <button class="logout-btn" onclick="logout()">
-            🚪 Logout
-        </button>
 
     </aside>
 
 
+    <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
-        <header class="topbar">
+        <div class="customers-page">
 
-            <div>
-                <h2>Customers 👥</h2>
-                <p>Manage customers and their udhaar</p>
-            </div>
+            <!-- HEADER -->
 
-            <div class="profile">
-                👤 Shop Owner
-            </div>
-
-        </header>
-
-
-        <section class="customer-actions">
-
-            <input
-                type="text"
-                id="searchCustomer"
-                placeholder="🔍 Search customer..."
-                onkeyup="displayCustomers()"
-            >
-
-            <button
-                class="primary-btn add-customer-btn"
-                onclick="openCustomerModal()"
-            >
-                + Add Customer
-            </button>
-
-        </section>
-
-
-        <section class="customer-stats">
-
-            <div class="stat-card">
-
-                <div class="stat-icon">👥</div>
+            <div class="page-header">
 
                 <div>
-                    <p>Total Customers</p>
-                    <h2 id="totalCustomers">0</h2>
+
+                    <h1 data-i18n="manageCustomers">
+                        Customers
+                    </h1>
+
+                    <p>
+                        Manage customers and Udhaar
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <select
+                        id="languageSelector"
+                        class="language-selector"
+                        onchange="changeLanguage(this.value)"
+                    >
+
+                        <option value="en">
+                            English
+                        </option>
+
+                        <option value="mr">
+                            मराठी
+                        </option>
+
+                        <option value="hi">
+                            हिन्दी
+                        </option>
+
+                    </select>
+
+
+                    <!-- IMPORTANT -->
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        onclick="openCustomerModal()"
+                    >
+
+                        + <span data-i18n="addCustomer">
+                            Add Customer
+                        </span>
+
+                    </button>
+
                 </div>
 
             </div>
 
 
-            <div class="stat-card">
+            <!-- SUMMARY -->
 
-                <div class="stat-icon">💰</div>
+            <div class="summary-grid">
 
-                <div>
-                    <p>Total Udhaar</p>
-                    <h2 id="totalUdhaar">₹0</h2>
+                <div class="summary-card">
+
+                    <div class="icon">
+                        👥
+                    </div>
+
+                    <h3 id="totalCustomers">
+                        0
+                    </h3>
+
+                    <p data-i18n="totalCustomers">
+                        Total Customers
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="icon">
+                        💰
+                    </div>
+
+                    <h3 id="totalUdhaar">
+                        ₹0.00
+                    </h3>
+
+                    <p data-i18n="totalUdhaar">
+                        Total Pending Udhaar
+                    </p>
+
                 </div>
 
             </div>
 
-        </section>
+
+            <!-- CUSTOMER TABLE -->
+
+            <div class="customers-card">
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <input
+                            type="text"
+                            id="customerSearch"
+                            placeholder="Search customer..."
+                            data-i18n-placeholder="searchCustomers"
+                        >
+
+                    </div>
+
+                </div>
 
 
-        <section class="dashboard-card customer-table-card">
+                <div class="customers-table-wrapper">
 
-            <div class="card-header">
+                    <table class="customers-table">
 
-                <h3>Customer List</h3>
+                        <thead>
 
-                <span id="customerCount">
-                    0 Customers
-                </span>
+                            <tr>
+
+                                <th data-i18n="customerName">
+                                    Customer
+                                </th>
+
+                                <th data-i18n="mobile">
+                                    Mobile
+                                </th>
+
+                                <th data-i18n="udhaar">
+                                    Udhaar
+                                </th>
+
+                                <th data-i18n="actions">
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="customersTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="emptyCustomers"
+                    class="empty-state"
+                    style="display:none;"
+                >
+
+                    <div style="font-size:45px;">
+                        👥
+                    </div>
+
+                    <h3>
+                        No customers found
+                    </h3>
+
+                    <p>
+                        Add your first customer to get started.
+                    </p>
+
+                </div>
 
             </div>
 
-
-            <div class="table-container">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Customer</th>
-                            <th>Mobile</th>
-                            <th>Total Udhaar</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="customerTableBody">
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
+        </div>
 
     </main>
 
 </div>
 
 
-<!-- CUSTOMER MODAL -->
 
-<div class="modal" id="customerModal">
+<!-- =================================
+     ADD / EDIT CUSTOMER MODAL
+================================= -->
+
+<div
+    id="customerModal"
+    class="modal"
+    style="display:none;"
+>
 
     <div class="modal-content">
 
         <div class="modal-header">
 
-            <h2 id="customerModalTitle">
+            <h2 id="modalTitle">
                 Add Customer
             </h2>
 
-            <button onclick="closeCustomerModal()">
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeCustomerModal()"
+            >
                 ✕
             </button>
 
@@ -172,47 +578,48 @@
 
             <input
                 type="hidden"
-                id="editCustomerId"
+                id="customerId"
             >
 
 
-            <label>Customer Name</label>
+            <div class="form-group">
 
-            <input
-                type="text"
-                id="customerName"
-                placeholder="Example: Rahul Sharma"
-                required
-            >
+                <label>
+                    Customer Name
+                </label>
 
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter customer name"
+                    required
+                >
 
-            <label>Mobile Number</label>
-
-            <input
-                type="tel"
-                id="customerMobile"
-                placeholder="10 digit mobile number"
-                maxlength="10"
-                required
-            >
+            </div>
 
 
-            <label>Opening Udhaar (₹)</label>
+            <div class="form-group">
 
-            <input
-                type="number"
-                id="customerUdhaar"
-                placeholder="0"
-                min="0"
-                value="0"
-            >
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerMobile"
+                    placeholder="10-digit mobile number"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
 
 
-            <div class="modal-buttons">
+            <div class="modal-actions">
 
                 <button
                     type="button"
-                    class="cancel-btn"
+                    class="btn-secondary"
                     onclick="closeCustomerModal()"
                 >
                     Cancel
@@ -220,7 +627,7 @@
 
                 <button
                     type="submit"
-                    class="primary-btn"
+                    class="btn-primary"
                 >
                     Save Customer
                 </button>
@@ -234,7 +641,112 @@
 </div>
 
 
+
+<!-- =================================
+     PAYMENT MODAL
+================================= -->
+
+<div
+    id="paymentModal"
+    class="modal"
+    style="display:none;"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                💰 Pay Udhaar
+            </h2>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closePaymentModal()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <input
+            type="hidden"
+            id="paymentCustomerId"
+        >
+
+
+        <div class="payment-info">
+
+            <p>
+                Customer:
+                <strong id="paymentCustomerName">
+                </strong>
+            </p>
+
+            <p>
+                Pending Udhaar:
+            </p>
+
+            <strong
+                id="paymentPendingAmount"
+                class="pending-amount"
+            >
+                ₹0.00
+            </strong>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Payment Amount
+            </label>
+
+            <input
+                type="number"
+                id="paymentAmount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter amount"
+            >
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                onclick="closePaymentModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="btn-primary"
+                onclick="settleUdhaar()"
+            >
+                💰 Record Payment
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- SCRIPTS -->
+
 <script src="js/customers.js"></script>
+<script src="js/language.js"></script>
 
 </body>
+
 </html>

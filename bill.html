@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - Bill</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #f4f6f8;
+        }
+
+        .bill-wrapper {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .bill-container {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .bill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .brand p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .bill-info {
+            text-align: right;
+        }
+
+        .bill-info p {
+            margin: 5px 0;
+        }
+
+        .customer-section {
+            margin-bottom: 25px;
+        }
+
+        .customer-section h3 {
+            margin-bottom: 8px;
+        }
+
+        .customer-section p {
+            margin: 4px 0;
+            color: #555;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .bill-table th,
+        .bill-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .bill-table th {
+            background: #f8f9fa;
+        }
+
+        .bill-table th:last-child,
+        .bill-table td:last-child {
+            text-align: right;
+        }
+
+        .summary {
+            width: 300px;
+            margin-left: auto;
+            margin-top: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #222;
+            margin-top: 8px;
+            padding-top: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .payment-box p {
+            margin: 6px 0;
+        }
+
+        .thank-you {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+        }
+
+        .bill-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px auto;
+        }
+
+        .bill-actions button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .print-btn {
+            background: #111827;
+            color: white;
+        }
+
+        .back-btn {
+            background: white;
+            border: 1px solid #ddd !important;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .bill-wrapper {
+                margin: 0;
+                padding: 0;
+                max-width: none;
+            }
+
+            .bill-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .bill-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .bill-container {
+                padding: 20px;
+            }
+
+            .bill-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .bill-info {
+                text-align: left;
+            }
+
+            .summary {
+                width: 100%;
+            }
+
+            .bill-table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bill-wrapper">
+
+    <div class="bill-container">
+
+        <div class="bill-header">
+
+            <div class="brand">
+                <h1>DukaanSaathi</h1>
+                <p>Digital Business Assistant</p>
+                <p>Retail Bill</p>
+            </div>
+
+            <div class="bill-info">
+                <p><strong>Bill No:</strong> <span id="billNumber">-</span></p>
+                <p><strong>Date:</strong> <span id="billDate">-</span></p>
+            </div>
+
+        </div>
+
+
+        <div class="customer-section">
+
+            <h3>Customer Details</h3>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="customerName">Walk-in Customer</span>
+            </p>
+
+            <p>
+                <strong>Mobile:</strong>
+                <span id="customerMobile">-</span>
+            </p>
+
+        </div>
+
+
+        <table class="bill-table">
+
+            <thead>
+
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="billItems">
+            </tbody>
+
+        </table>
+
+
+        <div class="summary">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹<span id="subtotal">0.00</span></span>
+            </div>
+
+            <div class="summary-row">
+                <span>Discount</span>
+                <span>₹<span id="discount">0.00</span></span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹<span id="total">0.00</span></span>
+            </div>
+
+        </div>
+
+
+        <div class="payment-box">
+
+            <p>
+                <strong>Payment Method:</strong>
+                <span id="paymentMethod">-</span>
+            </p>
+
+            <p>
+                <strong>Paid Amount:</strong>
+                ₹<span id="paidAmount">0.00</span>
+            </p>
+
+            <p>
+                <strong>Pending / Udhaar:</strong>
+                ₹<span id="udhaarAmount">0.00</span>
+            </p>
+
+        </div>
+
+
+        <div class="thank-you">
+
+            <strong>Thank you for shopping with us!</strong>
+
+            <p>
+                Powered by DukaanSaathi
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="bill-actions">
+
+        <button class="print-btn" onclick="window.print()">
+            🖨️ Print / Save PDF
+        </button>
+
+        <button class="back-btn" onclick="window.location.href='billing.html'">
+            ← Back to Billing
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="js/bill.js"></script>
+
+</body>
+
+</html>

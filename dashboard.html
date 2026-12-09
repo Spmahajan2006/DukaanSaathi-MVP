@@ -1,179 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>DukaanSaathi - Dashboard</title>
 
     <link rel="stylesheet" href="css/style.css">
 
+    <style>
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 20px 15px;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-menu a {
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: block;
+            transition: 0.2s;
+        }
+
+        .sidebar-menu a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .sidebar-menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .topbar p {
+            margin: 5px 0 0;
+            color: #6b7280;
+        }
+
+        .language-selector select {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* QUICK ACTIONS */
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .quick-actions a {
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quick-actions a.secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        /* STATS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 26px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .stat-card .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .dashboard-card h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 18px;
+            color: #111827;
+        }
+
+        /* RECENT SALES */
+
+        .recent-sale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-sale:last-child {
+            border-bottom: none;
+        }
+
+        .sale-info strong {
+            display: block;
+            color: #111827;
+        }
+
+        .sale-info small {
+            color: #6b7280;
+        }
+
+        .sale-amount {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        /* LOW STOCK */
+
+        .low-stock-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #fff7ed;
+            border-radius: 8px;
+            border: 1px solid #fed7aa;
+        }
+
+        .low-stock-item strong {
+            display: block;
+            color: #9a3412;
+        }
+
+        .low-stock-item span {
+            font-size: 13px;
+            color: #7c2d12;
+        }
+
+        /* INSIGHT */
+
+        .business-insight {
+            margin-top: 20px;
+            padding: 18px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+        }
+
+        .business-insight h3 {
+            margin-top: 0;
+            color: #1e40af;
+        }
+
+        .business-insight p {
+            margin-bottom: 0;
+            color: #1e3a8a;
+        }
+
+        /* EMPTY */
+
+        .empty-message {
+            color: #9ca3af;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 900px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .sidebar-menu a {
+                white-space: nowrap;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 
 <body>
 
-<div class="app">
+<div class="dashboard-layout">
 
-    <!-- SIDEBAR -->
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
 
     <aside class="sidebar">
 
-        <div class="brand">
-            🛍️
-            <span>DukaanSaathi</span>
+        <div class="logo">
+            🏪 DukaanSaathi
         </div>
 
-        <nav>
+        <div class="logo-subtitle">
+            Digital Business Assistant
+        </div>
+
+
+        <nav class="sidebar-menu">
 
             <a href="dashboard.html" class="active">
-                🏠 Dashboard
-            </a>
-
-            <a href="products.html">
-                📦 Products
-            </a>
-
-            <a href="customers.html">
-                👥 Customers
+                📊 <span data-i18n="dashboard">Dashboard</span>
             </a>
 
             <a href="billing.html">
-                🧾 New Bill
+                🧾 <span data-i18n="billing">New Bill</span>
+            </a>
+
+            <a href="products.html">
+                📦 <span data-i18n="products">Products</span>
+            </a>
+
+            <a href="customers.html">
+                👥 <span data-i18n="customers">Customers</span>
             </a>
 
             <a href="inventory.html">
-                📊 Inventory
+                📋 <span data-i18n="inventory">Inventory</span>
             </a>
 
             <a href="reports.html">
-                📈 Reports
+                📈 <span data-i18n="reports">Reports</span>
             </a>
 
         </nav>
 
-        <button class="logout-btn" onclick="logout()">
-            🚪 Logout
-        </button>
-
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
 
     <main class="main-content">
 
-        <header class="topbar">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
 
             <div>
-                <h2>Good Morning 👋</h2>
-                <p>Welcome back, Shopkeeper</p>
+
+                <h1 data-i18n="dashboard">
+                    Dashboard
+                </h1>
+
+                <p>
+                    Welcome back! Here's your shop overview.
+                </p>
+
             </div>
 
-            <div class="profile">
-                👤 Shop Owner
+
+            <!-- LANGUAGE SELECTOR -->
+
+            <div class="language-selector">
+
+                <select
+                    id="languageSelect"
+                    onchange="changeLanguage(this.value)"
+                >
+
+                    <option value="en">
+                        English
+                    </option>
+
+                    <option value="mr">
+                        मराठी
+                    </option>
+
+                    <option value="hi">
+                        हिंदी
+                    </option>
+
+                </select>
+
             </div>
 
-        </header>
+        </div>
 
 
-        <!-- QUICK ACTIONS -->
+        <!-- =========================
+             QUICK ACTIONS
+        ========================== -->
 
-        <section class="quick-actions">
+        <div class="quick-actions">
 
-            <button onclick="location.href='billing.html'">
-                ➕ Create New Bill
-            </button>
+            <a href="billing.html">
+                ➕ <span data-i18n="createBill">
+                    Create New Bill
+                </span>
+            </a>
 
-            <button onclick="location.href='products.html'">
-                📦 Add Product
-            </button>
+            <a href="products.html" class="secondary">
+                📦 <span data-i18n="addProduct">
+                    Add Product
+                </span>
+            </a>
 
-            <button onclick="location.href='customers.html'">
-                👤 Add Customer
-            </button>
+            <a href="customers.html" class="secondary">
+                👤 <span data-i18n="addCustomer">
+                    Add Customer
+                </span>
+            </a>
 
-        </section>
+        </div>
 
 
-        <!-- SUMMARY CARDS -->
+        <!-- =========================
+             STAT CARDS
+        ========================== -->
 
-        <section class="stats">
+        <div class="stats-grid">
+
+
+            <!-- TODAY SALES -->
 
             <div class="stat-card">
 
-                <div class="stat-icon">💰</div>
+                <div class="icon">
+                    💰
+                </div>
 
-                <div>
-                    <p>Today's Sales</p>
-                    <h2 id="todaySales">₹0</h2>
+                <h3 data-i18n="todaySales">
+                    Today's Sales
+                </h3>
+
+                <div
+                    class="value"
+                    id="todaySales"
+                >
+                    ₹0
                 </div>
 
             </div>
 
 
+            <!-- TOTAL BILLS -->
+
             <div class="stat-card">
 
-                <div class="stat-icon">🧾</div>
+                <div class="icon">
+                    🧾
+                </div>
 
-                <div>
-                    <p>Total Bills</p>
-                    <h2 id="totalBills">0</h2>
+                <h3 data-i18n="totalBills">
+                    Total Bills
+                </h3>
+
+                <div
+                    class="value"
+                    id="totalBills"
+                >
+                    0
                 </div>
 
             </div>
 
 
+            <!-- PENDING UDHAAR -->
+
             <div class="stat-card">
 
-                <div class="stat-icon">💳</div>
+                <div class="icon">
+                    💳
+                </div>
 
-                <div>
-                    <p>Pending Udhaar</p>
-                    <h2 id="pendingUdhaar">₹0</h2>
+                <h3 data-i18n="pendingUdhaar">
+                    Pending Udhaar
+                </h3>
+
+                <div
+                    class="value"
+                    id="pendingUdhaar"
+                >
+                    ₹0
                 </div>
 
             </div>
 
 
+            <!-- LOW STOCK -->
+
             <div class="stat-card">
 
-                <div class="stat-icon">⚠️</div>
+                <div class="icon">
+                    ⚠️
+                </div>
 
-                <div>
-                    <p>Low Stock</p>
-                    <h2 id="lowStock">0</h2>
+                <h3 data-i18n="lowStock">
+                    Low Stock
+                </h3>
+
+                <div
+                    class="value"
+                    id="lowStock"
+                >
+                    0
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
 
-        <!-- CONTENT GRID -->
+        <!-- =========================
+             CONTENT
+        ========================== -->
 
-        <section class="dashboard-grid">
+        <div class="content-grid">
+
 
             <!-- RECENT SALES -->
 
             <div class="dashboard-card">
 
-                <div class="card-header">
-
-                    <h3>Recent Sales</h3>
-
-                    <button onclick="location.href='reports.html'">
-                        View All
-                    </button>
-
-                </div>
+                <h2 data-i18n="recentSales">
+                    Recent Sales
+                </h2>
 
                 <div id="recentSales">
 
-                    <p class="empty-state">
-                        No sales recorded yet.
-                    </p>
+                    <div class="empty-message">
+                        No sales yet.
+                    </div>
 
                 </div>
 
@@ -184,49 +579,54 @@
 
             <div class="dashboard-card">
 
-                <div class="card-header">
-
-                    <h3>Low Stock Alert</h3>
-
-                    <button onclick="location.href='inventory.html'">
-                        View Inventory
-                    </button>
-
-                </div>
+                <h2 data-i18n="lowStockProducts">
+                    Low Stock Products
+                </h2>
 
                 <div id="lowStockList">
 
-                    <p class="empty-state">
+                    <div class="empty-message">
                         No low-stock products.
-                    </p>
+                    </div>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
 
-        <!-- BUSINESS INSIGHT -->
+        <!-- =========================
+             BUSINESS INSIGHT
+        ========================== -->
 
-        <section class="insight-card">
+        <div class="business-insight">
 
-            <div>
-                <h3>💡 DukaanSaathi Insight</h3>
+            <h3 data-i18n="businessInsight">
+                💡 Business Insight
+            </h3>
 
-                <p id="businessInsight">
-                    Start adding products and creating bills to see
-                    useful business insights here.
-                </p>
-            </div>
+            <p id="businessInsight">
+                Add products and create bills to see
+                useful business insights here.
+            </p>
 
-        </section>
+        </div>
+
 
     </main>
 
 </div>
 
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
 <script src="js/dashboard.js"></script>
+
+<script src="js/language.js"></script>
+
 
 </body>
 </html>

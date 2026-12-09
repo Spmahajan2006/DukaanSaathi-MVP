@@ -3,327 +3,559 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>DukaanSaathi - New Bill</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .billing-page {
+            padding: 24px;
+        }
+
+        .billing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .billing-header h1 {
+            margin: 0;
+        }
+
+        .billing-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .billing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .billing-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .add-item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .bill-table th,
+        .bill-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .bill-table th {
+            background: #f8fafc;
+            font-size: 13px;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 6px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 12px 0 18px;
+        }
+
+        .payment-methods label {
+            cursor: pointer;
+        }
+
+        .payment-methods input {
+            display: none;
+        }
+
+        .payment-option {
+            display: block;
+            text-align: center;
+            padding: 11px 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .payment-methods input:checked + .payment-option {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .bill-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .empty-bill {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        /* Printable Bill */
+
+        .print-bill {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .print-bill,
+            .print-bill * {
+                visibility: visible;
+            }
+
+            .print-bill {
+                display: block;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .billing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .billing-page {
+                padding: 15px;
+            }
+
+            .form-row,
+            .add-item-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bill-table {
+                font-size: 12px;
+            }
+
+            .bill-table th,
+            .bill-table td {
+                padding: 8px 4px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="app">
+<div class="app-container">
 
-    <!-- SIDEBAR -->
-
+    <!-- Sidebar -->
     <aside class="sidebar">
 
-        <div class="brand">
+        <div class="logo">
             🛍️ <span>DukaanSaathi</span>
         </div>
 
         <nav>
-
-            <a href="dashboard.html">🏠 Dashboard</a>
-
-            <a href="products.html">📦 Products</a>
-
-            <a href="customers.html">👥 Customers</a>
-
-            <a href="billing.html" class="active">
-                🧾 New Bill
-            </a>
-
-            <a href="inventory.html">📊 Inventory</a>
-
-            <a href="reports.html">📈 Reports</a>
-
+            <a href="dashboard.html">🏠 <span data-i18n="dashboard">Dashboard</span></a>
+            <a href="billing.html" class="active">🧾 <span data-i18n="newBill">New Bill</span></a>
+            <a href="products.html">📦 <span data-i18n="products">Products</span></a>
+            <a href="customers.html">👥 <span data-i18n="customers">Customers</span></a>
+            <a href="inventory.html">📊 <span data-i18n="inventory">Inventory</span></a>
+            <a href="reports.html">📈 <span data-i18n="reports">Reports</span></a>
         </nav>
-
-        <button class="logout-btn" onclick="logout()">
-            🚪 Logout
-        </button>
 
     </aside>
 
-
-    <!-- MAIN -->
-
+    <!-- Main -->
     <main class="main-content">
 
-        <header class="topbar">
+        <div class="billing-page">
 
-            <div>
-                <h2>New Bill 🧾</h2>
-                <p>Create a new customer bill</p>
-            </div>
+            <div class="billing-header">
 
-            <div class="profile">
-                👤 Shop Owner
-            </div>
+                <div>
+                    <h1 data-i18n="newBill">New Bill</h1>
+                    <p data-i18n="createBillDescription">
+                        Create a quick bill for your customer
+                    </p>
+                </div>
 
-        </header>
-
-
-        <div class="billing-layout">
-
-            <!-- LEFT SIDE -->
-
-            <section class="billing-card">
-
-                <h3>Customer Details</h3>
-
-                <label>Select Customer</label>
-
-                <select id="customerSelect">
-
-                    <option value="">
-                        Walk-in Customer
-                    </option>
-
+                <select id="languageSelector" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="mr">मराठी</option>
+                    <option value="hi">हिन्दी</option>
                 </select>
 
+            </div>
 
-                <hr>
+            <div class="billing-grid">
 
+                <!-- LEFT -->
+                <div>
 
-                <h3>Add Products</h3>
+                    <!-- Customer -->
+                    <div class="billing-card">
 
+                        <h2 data-i18n="customerDetails">Customer Details</h2>
 
-                <div class="product-selector">
+                        <div class="form-group">
 
-                    <div>
+                            <label data-i18n="selectCustomer">
+                                Select Customer
+                            </label>
 
-                        <label>Product</label>
+                            <select id="customerSelect">
+                                <option value="">
+                                    Walk-in Customer
+                                </option>
+                            </select>
 
-                        <select id="productSelect">
-
-                            <option value="">
-                                Select Product
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div>
-
-                        <label>Quantity</label>
-
-                        <input
-                            type="number"
-                            id="productQuantity"
-                            min="1"
-                            value="1"
-                        >
+                        </div>
 
                     </div>
 
 
-                    <button
-                        type="button"
-                        class="primary-btn"
-                        onclick="addToBill()"
-                    >
-                        + Add
-                    </button>
+                    <!-- Add Product -->
+                    <div class="billing-card">
 
-                </div>
+                        <h2 data-i18n="addProduct">
+                            Add Product
+                        </h2>
 
+                        <div class="add-item-row">
 
-                <!-- BILL ITEMS -->
+                            <div class="form-group">
 
-                <div class="bill-items">
+                                <label data-i18n="product">
+                                    Product
+                                </label>
 
-                    <table>
+                                <select id="productSelect">
+                                    <option value="">
+                                        Select Product
+                                    </option>
+                                </select>
 
-                        <thead>
+                            </div>
 
-                            <tr>
+                            <div class="form-group">
 
-                                <th>Product</th>
+                                <label data-i18n="quantity">
+                                    Quantity
+                                </label>
 
-                                <th>Price</th>
-
-                                <th>Qty</th>
-
-                                <th>Total</th>
-
-                                <th></th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="billItemsBody">
-
-                            <tr>
-
-                                <td
-                                    colspan="5"
-                                    class="empty-table"
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    min="0.01"
+                                    step="0.01"
+                                    value="1"
                                 >
-                                    No products added
-                                </td>
 
-                            </tr>
+                            </div>
 
-                        </tbody>
+                            <button
+                                class="btn-primary"
+                                id="addItemBtn"
+                                data-i18n="add"
+                            >
+                                Add
+                            </button>
 
-                    </table>
+                        </div>
 
-                </div>
-
-            </section>
-
-
-            <!-- RIGHT SIDE -->
-
-            <section class="billing-summary">
-
-                <h3>Bill Summary</h3>
+                    </div>
 
 
-                <div class="summary-row">
+                    <!-- Bill Items -->
+                    <div class="billing-card">
 
-                    <span>Subtotal</span>
+                        <h2 data-i18n="billItems">
+                            Bill Items
+                        </h2>
 
-                    <strong id="subtotal">
-                        ₹0
-                    </strong>
+                        <div id="billItemsContainer">
 
-                </div>
+                            <div class="empty-bill" id="emptyBill">
+                                🛒
+                                <p data-i18n="noItems">
+                                    No items added yet
+                                </p>
+                            </div>
 
+                        </div>
 
-                <div class="summary-row">
-
-                    <span>Discount</span>
-
-                    <input
-                        type="number"
-                        id="discount"
-                        value="0"
-                        min="0"
-                        oninput="calculateTotal()"
-                    >
+                    </div>
 
                 </div>
 
 
-                <hr>
+                <!-- RIGHT -->
+                <div>
+
+                    <div class="billing-card">
+
+                        <h2 data-i18n="billSummary">
+                            Bill Summary
+                        </h2>
+
+                        <div class="summary-row">
+                            <span data-i18n="subtotal">Subtotal</span>
+                            <strong>₹<span id="subtotal">0.00</span></strong>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label data-i18n="discount">
+                                Discount
+                            </label>
+
+                            <input
+                                type="number"
+                                id="discount"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
+
+                        </div>
+
+                        <div class="summary-row total">
+
+                            <span data-i18n="total">
+                                Total
+                            </span>
+
+                            <span>
+                                ₹<span id="total">0.00</span>
+                            </span>
+
+                        </div>
+
+                    </div>
 
 
-                <div class="grand-total">
+                    <!-- Payment -->
+                    <div class="billing-card">
 
-                    <span>Total</span>
+                        <h2 data-i18n="payment">
+                            Payment
+                        </h2>
 
-                    <strong id="grandTotal">
-                        ₹0
-                    </strong>
+                        <div class="payment-methods">
 
-                </div>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Cash"
+                                    checked
+                                >
+
+                                <span
+                                    class="payment-option"
+                                    data-i18n="cash"
+                                >
+                                    Cash
+                                </span>
+                            </label>
 
 
-                <h3 class="payment-heading">
-                    Payment Method
-                </h3>
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="UPI"
+                                >
+
+                                <span
+                                    class="payment-option"
+                                    data-i18n="upi"
+                                >
+                                    UPI
+                                </span>
+                            </label>
 
 
-                <div class="payment-options">
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Udhaar"
+                                >
 
-                    <label>
+                                <span
+                                    class="payment-option"
+                                    data-i18n="udhaar"
+                                >
+                                    Udhaar
+                                </span>
+                            </label>
 
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="Cash"
-                            checked
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Partial"
+                                >
+
+                                <span
+                                    class="payment-option"
+                                    data-i18n="partial"
+                                >
+                                    Partial
+                                </span>
+                            </label>
+
+                        </div>
+
+
+                        <div
+                            class="form-group"
+                            id="partialPaymentBox"
+                            style="display:none;"
                         >
 
-                        💵 Cash
+                            <label data-i18n="paidAmount">
+                                Paid Amount
+                            </label>
 
-                    </label>
+                            <input
+                                type="number"
+                                id="paidAmount"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                            >
 
-
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="UPI"
-                        >
-
-                        📱 UPI
-
-                    </label>
+                        </div>
 
 
-                    <label>
+                        <div class="bill-actions">
 
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="Udhaar"
-                        >
+                            <button
+                                class="btn-secondary"
+                                id="clearBillBtn"
+                                data-i18n="clear"
+                            >
+                                Clear
+                            </button>
 
-                        📒 Udhaar
+                            <button
+                                class="btn-primary"
+                                id="generateBillBtn"
+                                data-i18n="generateBill"
+                            >
+                                Generate Bill
+                            </button>
 
-                    </label>
+                        </div>
 
-
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="Partial"
-                        >
-
-                        💳 Partial
-
-                    </label>
+                    </div>
 
                 </div>
 
-
-                <!-- PARTIAL PAYMENT -->
-
-                <div
-                    id="partialPaymentBox"
-                    class="partial-box"
-                    style="display:none;"
-                >
-
-                    <label>
-                        Amount Paid
-                    </label>
-
-                    <input
-                        type="number"
-                        id="amountPaid"
-                        value="0"
-                        min="0"
-                        oninput="calculateBalance()"
-                    >
-
-                    <p>
-                        Remaining:
-                        <strong id="remainingAmount">
-                            ₹0
-                        </strong>
-                    </p>
-
-                </div>
-
-
-                <button
-                    class="generate-bill-btn"
-                    onclick="generateBill()"
-                >
-                    🧾 Generate Bill
-                </button>
-
-            </section>
+            </div>
 
         </div>
 
@@ -332,7 +564,82 @@
 </div>
 
 
+<!-- Printable Bill -->
+<div class="print-bill" id="printBill">
+
+    <h2 style="text-align:center;">DukaanSaathi</h2>
+
+    <p style="text-align:center;">
+        Digital Business Assistant
+    </p>
+
+    <hr>
+
+    <p>
+        <strong>Bill ID:</strong>
+        <span id="printBillId"></span>
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        <span id="printDate"></span>
+    </p>
+
+    <p>
+        <strong>Customer:</strong>
+        <span id="printCustomer"></span>
+    </p>
+
+    <hr>
+
+    <table style="width:100%; border-collapse:collapse;">
+
+        <thead>
+            <tr>
+                <th style="text-align:left;">Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="printItems"></tbody>
+
+    </table>
+
+    <hr>
+
+    <p style="text-align:right;">
+        Subtotal: ₹<span id="printSubtotal"></span>
+    </p>
+
+    <p style="text-align:right;">
+        Discount: ₹<span id="printDiscount"></span>
+    </p>
+
+    <h3 style="text-align:right;">
+        Total: ₹<span id="printTotal"></span>
+    </h3>
+
+    <p style="text-align:right;">
+        Payment: <span id="printPayment"></span>
+    </p>
+
+    <p style="text-align:right;">
+        Pending Udhaar: ₹<span id="printUdhaar"></span>
+    </p>
+
+    <hr>
+
+    <p style="text-align:center;">
+        Thank you for shopping with us!
+    </p>
+
+</div>
+
+
 <script src="js/billing.js"></script>
+<script src="js/language.js"></script>
 
 </body>
 </html>
